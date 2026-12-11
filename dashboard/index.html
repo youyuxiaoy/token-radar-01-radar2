@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — radar-2</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="pulse" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Which pre-token protocols would the market price highest if they launched today — and how ready are they?</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="method" id="method"></section>
+
+<section class="spotlight">
+  <h2>Top signals</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol, category or chain..." aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="sort" aria-label="Sort">
+    <option value="value">Sort: implied value</option>
+    <option value="readiness">Sort: readiness</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="watchOnly"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="board">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Implied value</th><th>Band</th><th>Readiness</th><th>TVL</th><th>7d</th><th>Age</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those filters. Clear the search or pick another category.</p>
+  </section>
+  <aside class="detail" id="detail"></aside>
+</main>
+
+<section class="anchors">
+  <h2>Market anchors — how the market prices live tokens today</h2>
+  <p class="note">Each category's anchor is the median market-cap-to-TVL ratio of its live-token protocols in this snapshot, shrunk toward the global median when the category has few comparables. The band is the category's interquartile range: how much the market itself disagrees.</p>
+  <div class="atable" id="atable"></div>
+</section>
+
+<section class="live">
+  <h2>Live-token reference set</h2>
+  <p class="note">Protocols that already trade, shown at the market's own values. These are the comparables the anchors are built from — never mixed into the ranked board.</p>
+  <div class="ltable" id="ltable"></div>
+</section>
+
+<footer>
+  <p id="foot"></p>
+  <p>Implied value is this model's claim, not a prediction that a token will launch. A protocol records no token in DefiLlama's record; that is not proof it has none. Farming carries smart-contract and market risk; never pay to claim a reward.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
